@@ -3,7 +3,7 @@ const axios = require('axios');
 const {
   EthMainnet, PolygonMainnet, BscMainnet, ArbitrumMainnet,
   Avalanche, Fantom, Harmony, Heco, Klay, Matic,
-  Moonbeam, Optimism, Ronin, xDai
+  Moonbeam, Optimism, Ronin, xDai, AmoyTestnet
 } = require('./constant');
 
 const RPC_URLS = {
@@ -21,6 +21,7 @@ const RPC_URLS = {
   optimism: Optimism,
   ronin:    Ronin,
   xdai:     xDai,
+  amoy:     AmoyTestnet,
 };
 
 /**

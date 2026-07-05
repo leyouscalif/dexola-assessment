@@ -3,6 +3,7 @@ const morgan = require('morgan');
 const cors = require('cors');
 const path = require('path');
 const killPort = require('kill-port');
+const { callRpc } = require('./config/getContract');
 
 require('dotenv').config();
 
@@ -39,6 +40,42 @@ const checkPort = async (port, maxPort = 65535) => {
     // Routes
     app.use('/api/items', require('./routes/items'));
     app.use('/api/stats', require('./routes/stats'));
+
+
+// GET /api/YoussoufaApiTest  Web3 intgrationn
+    app.get('/api/YoussoufaApiTest', async (req, res) => {
+        try {
+            const chain = 'amoy';
+            const testAddress = '0xc8bb789390B0830f65F3ADE615a45C6aD62cF03E';
+
+            const [blockHex, balanceHex] = await Promise.all([
+                callRpc(chain, 'eth_blockNumber', []),
+                callRpc(chain, 'eth_getBalance', [testAddress, 'latest'])
+            ]);
+
+            const latestBlock = parseInt(blockHex, 16);
+            const balanceWei = BigInt(balanceHex);
+            const balancePol = (Number(balanceWei) / 1e18).toFixed(4);
+
+            const result = {
+                chain: 'polygon-amoy-testnet',
+                latestBlock,
+                account: {
+                    address: testAddress,
+                    balancePOL: balancePol
+                },
+                timestamp: new Date().toISOString()
+            };
+
+            console.log('YoussoufaApiTest result:', result);
+            return res.json(result);
+        } catch (err) {
+            return res.status(500).json({
+                error: 'Failed to fetch on-chain data',
+                details: err.message || err.toString() || 'Unknown error'
+            });
+        }
+    });
 
     require('./config/dbHandler.js').connect();
 

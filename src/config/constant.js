@@ -13,5 +13,6 @@ const Moonbeam        = "https://rpc.api.moonbeam.network"
 const Optimism        = "https://mainnet.optimism.io"
 const Ronin           = "https://api.roninchain.com/rpc"
 const xDai            = "https://rpc.gnosischain.com"
+const AmoyTestnet     = "https://rpc-amoy.polygon.technology"
 
-module.exports = { EthMainnet, PolygonMainnet, BscMainnet, ArbitrumMainnet, Avalanche, Fantom, Harmony, Heco, Klay, Matic, Moonbeam, Optimism, Ronin, xDai };
+module.exports = { EthMainnet, PolygonMainnet, BscMainnet, ArbitrumMainnet, Avalanche, Fantom, Harmony, Heco, Klay, Matic, Moonbeam, Optimism, Ronin, xDai, AmoyTestnet };
